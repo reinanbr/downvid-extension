@@ -1,4 +1,4 @@
-// Client for the DownVid API (https://reinanbr.com/labs/downvid/api).
+// Client for the DownVid API (https://downvid.reinanbr.com/api).
 // Every call returns the parsed JSON or throws an ApiError with the
 // server's machine code ({"error", "code"}).
 

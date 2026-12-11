@@ -12,7 +12,7 @@ Threads, TikTok, X/Twitter, Facebook and SoundCloud**, from **Spotify, Deezer
 and Apple Music** links (the same recording, found on YouTube Music) and from
 any page with an MP4/HLS video. It is the browser version of the
 [DownVid](https://github.com/reinanbr/downvid) Android app, built on the
-[DownVid API](https://reinanbr.com/labs/downvid/api).
+[DownVid API](https://downvid.reinanbr.com/api).
 
 > Use DownVid only with content that is your own, public, or that you are
 > authorized to download, respecting each platform's terms of service and
@@ -69,7 +69,7 @@ artifact (`downvid-extension`).
 
 ## How it works
 
-Everything goes through the [DownVid API](https://reinanbr.com/labs/downvid/api):
+Everything goes through the [DownVid API](https://downvid.reinanbr.com/api):
 `POST /v1/extract` lists the options, `POST /v1/jobs` downloads on the server
 (merges video and audio, converts to MP3/M4A with tags and cover art), and the
 extension follows the job and saves `GET /v1/jobs/{id}/file` with the

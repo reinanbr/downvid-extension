@@ -2,7 +2,19 @@
 // Same choices as the app's Settings screen (lib/core/settings.dart), plus
 // the API address and how files are saved.
 
-export const DEFAULT_API = 'https://reinanbr.com/api/labs/downvid';
+export const DEFAULT_API = 'https://downvid.reinanbr.com/api';
+
+/**
+ * API addresses used by earlier versions. A profile that still has one of
+ * them saved is moved to DEFAULT_API (the old address only redirects now).
+ */
+export const LEGACY_APIS = ['https://reinanbr.com/api/labs/downvid'];
+
+/** The saved API address with legacy defaults replaced by the current one. */
+export function normalizeApiBase(value) {
+  const base = (value || DEFAULT_API).trim().replace(/\/+$/, '');
+  return LEGACY_APIS.includes(base) ? DEFAULT_API : base;
+}
 
 export const DEFAULTS = {
   apiBase: DEFAULT_API,
@@ -27,7 +39,12 @@ export const DEFAULTS = {
 export async function loadSettings() {
   try {
     const s = await chrome.storage.sync.get(DEFAULTS);
-    return { ...DEFAULTS, ...s, apiBase: (s.apiBase || DEFAULT_API).replace(/\/+$/, '') };
+    const apiBase = normalizeApiBase(s.apiBase);
+    if (s.apiBase && s.apiBase !== apiBase) {
+      // Persist the move off a legacy address once.
+      chrome.storage.sync.set({ apiBase }).catch(() => {});
+    }
+    return { ...DEFAULTS, ...s, apiBase };
   } catch {
     return { ...DEFAULTS };
   }
